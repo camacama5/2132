@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בדיקת ביטול טיסה</title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        #main-container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+        /* הכפתור הלבן הגדול */
+        .big-white-btn {
+            background-color: white;
+            color: #333;
+            border: 2px solid #ddd;
+            padding: 40px 20px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .big-white-btn:active {
+            transform: scale(0.98);
+        }
+        /* תוצאות */
+        #result-area {
+            display: none;
+            margin-top: 20px;
+        }
+        .result-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        /* כפתור אפשרויות נוספות */
+        .extra-btn {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-container">
+    <button id="checkBtn" class="big-white-btn" onclick="checkFlight()">האם הטיסה שלי בוטלה?</button>
+
+    <div id="result-area">
+        <div id="statusText" class="result-text"></div>
+        <button class="extra-btn" onclick="toggleOption()">לאפשרויות נוספות</button>
+    </div>
+</div>
+
+<script>
+    const options = [
+        "כן, הטיסה שלך בוטלה.",
+        "לא, לשמחתך לא הזמנת טיסה והיא לא בוטלה."
+    ];
+    
+    let currentOptionIndex = 0;
+
+    function checkFlight() {
+        // בחירה אקראית ראשונית
+        currentOptionIndex = Math.floor(Math.random() * options.length);
+        
+        document.getElementById('statusText').innerText = options[currentOptionIndex];
+        document.getElementById('checkBtn').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    function toggleOption() {
+        // מעבר לאופציה השנייה
+        currentOptionIndex = (currentOptionIndex === 0) ? 1 : 0;
+        document.getElementById('statusText').innerText = options[currentOptionIndex];
+    }
+</script>
+
+</body>
+</html>
